@@ -65,6 +65,13 @@ static const char unknown_str[] = "n/a";
  * wifi_perc           WiFi signal in percent          interface name (wlan0)
  */
 static const struct arg args[] = {
-	/* function format          argument */
-	{ datetime, "%s",           "%F %T" },
+    /* function format          argument */
+    {datetime, "%s |", "%F|%T"},
+    {cpu_perc, "  %s%% |", NULL},
+    {temp, "%sC", "/sys/class/thermal/thermal_zone0/temp"},
+    {wifi_perc, "|  %s%% ", "wlp2s0:"},
+    {ram_used, "|RAM %s ", NULL},
+    {run_command, "| VOL %s |",
+     "pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}' | head -n1"},
+    {battery_perc, "|󰁹%s%%", "BAT1"},
 };
